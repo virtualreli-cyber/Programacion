@@ -5789,7 +5789,7 @@
   }
 
   // ==========================================================================
-  // SINCRONIZACIÓN EN TIEMPO REAL CON FIREBASE (/planner_anual y /control_clases)
+  // SINCRONIZACIÓN EN TIEMPO REAL CON FIREBASE (/planner y /tareas)
   // ==========================================================================
 
   const CLOUD_EMAIL_STORAGE_KEY = "docente_cloud_email";
@@ -6044,8 +6044,8 @@
         this.refreshModalIfOpen();
       });
 
-      this.plannerRef = this._backend.ref("planner_anual");
-      this.tareasRef = this._backend.ref("control_clases");
+      this.plannerRef = this._backend.ref("planner");
+      this.tareasRef = this._backend.ref("tareas");
 
       this.plannerUnsub = this.plannerRef.on("value", (snap) => {
         this.plannerLoaded = true;
@@ -6090,8 +6090,8 @@
         this.updateOnlineStatusFromState();
         this.refreshModalIfOpen();
       }, (err) => {
-        console.error("[CloudSync] Error lectura /planner_anual:", err);
-        this.lastError = err?.code || err?.message || "Sin permisos de lectura (/planner_anual)";
+        console.error("[CloudSync] Error lectura /planner:", err);
+        this.lastError = err?.code || err?.message || "Sin permisos de lectura (/planner)";
         this.setStatus("offline");
         this.refreshModalIfOpen();
       });
@@ -6138,8 +6138,8 @@
         this.updateOnlineStatusFromState();
         this.refreshModalIfOpen();
       }, (err) => {
-        console.error("[CloudSync] Error lectura /control_clases:", err);
-        this.lastError = err?.code || err?.message || "Sin permisos de lectura (/control_clases)";
+        console.error("[CloudSync] Error lectura /tareas:", err);
+        this.lastError = err?.code || err?.message || "Sin permisos de lectura (/tareas)";
         this.setStatus("offline");
         this.refreshModalIfOpen();
       });
@@ -6310,7 +6310,7 @@
     body.innerHTML = `
       <div style="padding:12px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border-medium);">
         <div style="font-size:11px;color:var(--text-muted);">Base de datos Realtime Database:</div>
-        <div style="font-weight:800;font-size:12.5px;margin-top:2px;">mi-planner-clases (/planner_anual + /control_clases)</div>
+        <div style="font-weight:800;font-size:12.5px;margin-top:2px;">Mi Cuaderno (/planner + /tareas)</div>
         <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Sesión: <strong>${escapeHTML(CloudSync.userEmail || "")}</strong></div>
         <div style="margin-top:8px;font-weight:700;color:${statusColor};">
           ${statusLabel}
